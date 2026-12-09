@@ -1,0 +1,26 @@
+[app]
+name = "perceptron-backup-habit"
+
+[[routes]]
+path = "/"
+access = "public"
+service = "web"
+
+[services.web]
+type = "web"
+path = "."
+port = 3000
+migrate_command = "node scripts/migrate.mjs"
+min_instances = 0
+
+[managed.default]
+type = "postgres"
+
+[managed.files]
+type = "storage"
+
+[cron.backup]
+schedule = "15 3 * * *"
+command = "node scripts/backup.mjs"
+service = "web"
+timeout = 300
